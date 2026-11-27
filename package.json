@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "pnpm -r --filter './packages/*' build",
+    "build:feathers-commands": "pnpm --filter @kalisio/feathers-commands build",
     "build:feathers-distributed": "pnpm --filter @kalisio/feathers-distributed build",
     "build:feathers-import-export": "pnpm --filter @kalisio/feathers-import-export build",
     "build:feathers-keycloak-listener": "pnpm --filter @kalisio/feathers-keycloak-listener build",
@@ -21,6 +22,7 @@
     "docs:dev": "pnpm --filter docs run dev",
     "inspect": "pnpm knip",
     "lint": "pnpm -r lint",
+    "lint:feathers-commands": "pnpm --filter @kalisio/feathers-commands lint",
     "lint:feathers-distributed": "pnpm --filter @kalisio/feathers-distributed lint",
     "lint:feathers-import-export": "pnpm --filter @kalisio/feathers-import-export lint",
     "lint:feathers-keycloak-listener": "pnpm --filter @kalisio/feathers-keycloak-listener lint",
@@ -36,6 +38,7 @@
     "pretest": "mkdir -p coverage",
     "test": "pnpm -r test",
     "posttest": "pnpm lcov-result-merger --prepend-source-files 'packages/*/coverage/lcov.info' coverage/lcov.info",
+    "test:feathers-commands": "pnpm --filter @kalisio/feathers-commands test",
     "test:feathers-distributed": "pnpm --filter @kalisio/feathers-distributed test",
     "test:feathers-import-export": "pnpm --filter @kalisio/feathers-import-export test",
     "test:feathers-keycloak-listener": "pnpm --filter @kalisio/feathers-keycloak-listener test",

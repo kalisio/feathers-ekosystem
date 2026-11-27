@@ -4,6 +4,7 @@
   "commit": false,
   "fixed": [
     [
+      "@kalisio/feathers-commands",
       "@kalisio/feathers-distributed",
       "@kalisio/feathers-import-export",
       "@kalisio/feathers-keycloak-listener",

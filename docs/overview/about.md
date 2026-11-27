@@ -4,6 +4,7 @@
 
 This repository contains the following packages:
 
+- **[@kalisio/feathers-commands](../packages/feathers-commands)**
 - **[@kalisio/feathers-distributed](../packages/feathers-distributed)**
 - **[@kalisio/feathers-import-export](../packages/feathers-import-export)**
 - **[@kalisio/feathers-keycloak-listener](../packages/feathers-keycloak-listener)**

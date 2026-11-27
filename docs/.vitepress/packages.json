@@ -1,4 +1,5 @@
 [
+  "feathers-commands",
   "feathers-distributed",
   "feathers-import-export",
   "feathers-keycloak-listener",

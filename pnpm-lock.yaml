@@ -87,6 +87,12 @@ catalogs:
     '@vitest/coverage-v8':
       specifier: 5.1.0
       version: 5.1.0
+    ajv:
+      specifier: 8.20.0
+      version: 8.20.0
+    ajv-formats:
+      specifier: 3.0.1
+      version: 3.0.1
     archiver:
       specifier: 7.0.1
       version: 7.0.1
@@ -475,6 +481,31 @@ importers:
       web-push:
         specifier: 'catalog:'
         version: 3.6.5
+
+  packages/feathers-commands:
+    dependencies:
+      ajv:
+        specifier: 'catalog:'
+        version: 8.20.0
+      ajv-formats:
+        specifier: 'catalog:'
+        version: 3.0.1(ajv@8.20.0)
+      debug:
+        specifier: 'catalog:'
+        version: 4.4.3
+      lodash:
+        specifier: 'catalog:'
+        version: 4.18.1
+    devDependencies:
+      '@feathersjs/errors':
+        specifier: 'catalog:'
+        version: 5.0.50
+      '@feathersjs/express':
+        specifier: 'catalog:'
+        version: 5.0.50(typescript@6.0.3)
+      '@feathersjs/feathers':
+        specifier: 'catalog:'
+        version: 5.0.50
 
   packages/feathers-distributed:
     dependencies:
@@ -2755,6 +2786,9 @@ packages:
   '@smithy/core@3.35.1':
     resolution: {integrity: sha512-i4YPS4B6ts7bjn7UwLnGjiZdprOvHvgGobFZsYK3GIY3E5hIqtj0rReU69BcTpGp+fvtraSNXeG1l+jtJvF55w==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.5.2':
     resolution: {integrity: sha512-A9uSdn72ozbRUSit0eib0TW7nXuNPlaeM0zcGkJ+nE6tFcSDbnmtwoxbTCFBukVQcszDAyvsd7+rTduPTXpygg==}
