@@ -1,4 +1,5 @@
 [
+  "feathers-authorization",
   "feathers-commands",
   "feathers-distributed",
   "feathers-import-export",
