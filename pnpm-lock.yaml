@@ -70,8 +70,8 @@ catalogs:
       specifier: 1.0.1
       version: 1.0.1
     '@kalisio/vitepress-theme':
-      specifier: 2.1.0
-      version: 2.1.0
+      specifier: 2.2.1
+      version: 2.2.1
     '@pdfme/common':
       specifier: 5.2.0
       version: 5.2.0
@@ -206,6 +206,7 @@ catalogs:
       version: 3.6.5
 
 overrides:
+  '@kalisio/common-authorization': link:../common-ekosystem/packages/common-authorization
   '@xmldom/xmldom@<0.8.4': '>=0.8.15 <0.9'
   brace-expansion@1.1.14: 1.1.18
   engine.io@6.6.6: 6.6.7
@@ -221,10 +222,6 @@ overrides:
 importers:
 
   .:
-    dependencies:
-      '@kalisio/common-core':
-        specifier: link:../common-ekosystem/packages/common-core
-        version: link:../common-ekosystem/packages/common-core
     devDependencies:
       '@changesets/cli':
         specifier: 'catalog:'
@@ -267,7 +264,7 @@ importers:
     devDependencies:
       '@kalisio/vitepress-theme':
         specifier: 'catalog:'
-        version: 2.1.0(quasar@2.18.7)(vitepress@1.6.3(@algolia/client-search@5.50.2)(@types/node@25.6.0)(jwt-decode@4.0.0)(lightningcss@1.33.0)(postcss@8.5.18)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(search-insights@2.17.3)(typescript@6.0.3))(vue@3.5.30(typescript@6.0.3))
+        version: 2.2.1(quasar@2.18.7)(vitepress@1.6.3(@algolia/client-search@5.50.2)(@types/node@25.6.0)(jwt-decode@4.0.0)(lightningcss@1.33.0)(postcss@8.5.18)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(search-insights@2.17.3)(typescript@6.0.3))(vue@3.5.30(typescript@6.0.3))
       mermaid:
         specifier: 'catalog:'
         version: 10.8.0
@@ -481,6 +478,25 @@ importers:
       web-push:
         specifier: 'catalog:'
         version: 3.6.5
+
+  packages/feathers-authorization:
+    dependencies:
+      '@feathersjs/errors':
+        specifier: 'catalog:'
+        version: 5.0.50
+      '@kalisio/common-authorization':
+        specifier: link:../../../common-ekosystem/packages/common-authorization
+        version: link:../../../common-ekosystem/packages/common-authorization
+      '@kalisio/common-core':
+        specifier: 'catalog:'
+        version: 1.0.1(ajv@8.20.0)(lodash-es@4.18.1)(mathjs@15.2.0)(moment@2.30.1)(papaparse@5.7.0)(sanitize-html@2.17.4)(sift@17.1.3)
+    devDependencies:
+      '@feathersjs/feathers':
+        specifier: 'catalog:'
+        version: 5.0.50
+      '@feathersjs/memory':
+        specifier: 'catalog:'
+        version: 5.0.50
 
   packages/feathers-commands:
     dependencies:
@@ -1973,13 +1989,13 @@ packages:
       sift:
         optional: true
 
-  '@kalisio/vitepress-theme@2.1.0':
-    resolution: {integrity: sha512-J9H2qnp0JIwgSCZRW7ICAPwP4ZQeT5YUPybwtatDyv3PbvR7ENW+AXOYA8REPDjOz4IOwaHkT8aMBSpyEkV5yA==}
-    engines: {node: '>=20'}
+  '@kalisio/vitepress-theme@2.2.1':
+    resolution: {integrity: sha512-bNX27NHlN5NCVWOteqIshPWIcvqKb/jBhokV/5giA59aITFKQ0cZpbWa38viPc6jPHitd+U+uJykhNrAq/IqOQ==}
+    engines: {node: '>=22'}
     peerDependencies:
-      quasar: ~2.14.0
-      vitepress: ~1.6.0
-      vue: ~3.5.0
+      quasar: ^2.16.0
+      vitepress: ^1.6.0
+      vue: ^3.5.0
 
   '@kubernetes/client-node@1.4.0':
     resolution: {integrity: sha512-Zge3YvF7DJi264dU1b3wb/GmzR99JhUpqTvp+VGHfwZT+g7EOOYNScDJNZwXy9cszyIGPIs0VHr+kk8e95qqrA==}
@@ -5156,8 +5172,8 @@ packages:
     resolution: {integrity: sha512-+KJGIyHgkGuIq3IEBNftfhW/LfWhXUIY6OmyVWjliu5KH1y0fw7VQ8YndE2O4qZdMSd9SqbnC8GOcZEy0Om7sA==}
     engines: {node: '>=18'}
 
-  keycloak-js@23.0.7:
-    resolution: {integrity: sha512-OmszsKzBhhm5yP4W1q/tMd+nNnKpOAdeVYcoGhphlv8Fj1bNk4wRTYzp7pn5BkvueLz7fhvKHz7uOc33524YrA==}
+  keycloak-js@23.0.4:
+    resolution: {integrity: sha512-Dq0X/8Gap9As3eAaeNRlQldxdBjMeKh2Q81QwykwihLAcG9hSZHuwFioldDmNbdzymguNMZpqfr3mK9hv+G8hA==}
 
   keycode@2.2.1:
     resolution: {integrity: sha512-Rdgz9Hl9Iv4QKi8b0OlCRQEzp4AgVxyCtz5S/+VIHezDmrDhkp2N2TqBWOLz0/gbeREXOOiI9/4b8BY9uw2vFg==}
@@ -7151,8 +7167,8 @@ packages:
       yaml:
         optional: true
 
-  vitepress-openapi@0.2.4:
-    resolution: {integrity: sha512-wzZ4n++Ais5nUG9X7h5V0wF+uvfu17xEb2RpK8Mdp0blGHU56E7WbSzBY8yr3/K2k0164XxVn/r+zYZIvqBKYQ==}
+  vitepress-openapi@0.2.1:
+    resolution: {integrity: sha512-CKMKfBo2pqtXqo3AVypHVQE2+kl+sZ683Q0UDf7ejEBTQEccuLjL3LDJiegXYqf+HW1gxOp3p1Q5QnYITkgGag==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24.0.0}
     peerDependencies:
       vitepress: '>=1.0.0'
@@ -8750,14 +8766,14 @@ snapshots:
       sanitize-html: 2.17.4
       sift: 17.1.3
 
-  '@kalisio/vitepress-theme@2.1.0(quasar@2.18.7)(vitepress@1.6.3(@algolia/client-search@5.50.2)(@types/node@25.6.0)(jwt-decode@4.0.0)(lightningcss@1.33.0)(postcss@8.5.18)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(search-insights@2.17.3)(typescript@6.0.3))(vue@3.5.30(typescript@6.0.3))':
+  '@kalisio/vitepress-theme@2.2.1(quasar@2.18.7)(vitepress@1.6.3(@algolia/client-search@5.50.2)(@types/node@25.6.0)(jwt-decode@4.0.0)(lightningcss@1.33.0)(postcss@8.5.18)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(search-insights@2.17.3)(typescript@6.0.3))(vue@3.5.30(typescript@6.0.3))':
     dependencies:
-      keycloak-js: 23.0.7
+      keycloak-js: 23.0.4
       lodash-es: 4.18.1
       moment: 2.30.1
       quasar: 2.18.7
       vitepress: 1.6.3(@algolia/client-search@5.50.2)(@types/node@25.6.0)(jwt-decode@4.0.0)(lightningcss@1.33.0)(postcss@8.5.18)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(search-insights@2.17.3)(typescript@6.0.3)
-      vitepress-openapi: 0.2.4(vitepress@1.6.3(@algolia/client-search@5.50.2)(@types/node@25.6.0)(jwt-decode@4.0.0)(lightningcss@1.33.0)(postcss@8.5.18)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(search-insights@2.17.3)(typescript@6.0.3))(vue@3.5.30(typescript@6.0.3))
+      vitepress-openapi: 0.2.1(vitepress@1.6.3(@algolia/client-search@5.50.2)(@types/node@25.6.0)(jwt-decode@4.0.0)(lightningcss@1.33.0)(postcss@8.5.18)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(search-insights@2.17.3)(typescript@6.0.3))(vue@3.5.30(typescript@6.0.3))
       vue: 3.5.30(typescript@6.0.3)
     transitivePeerDependencies:
       - '@vue/composition-api'
@@ -12378,7 +12394,7 @@ snapshots:
 
   jwt-decode@4.0.0: {}
 
-  keycloak-js@23.0.7:
+  keycloak-js@23.0.4:
     dependencies:
       base64-js: 1.5.1
       js-sha256: 0.10.1
@@ -14849,7 +14865,7 @@ snapshots:
       jiti: 2.6.1
       yaml: 2.8.3
 
-  vitepress-openapi@0.2.4(vitepress@1.6.3(@algolia/client-search@5.50.2)(@types/node@25.6.0)(jwt-decode@4.0.0)(lightningcss@1.33.0)(postcss@8.5.18)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(search-insights@2.17.3)(typescript@6.0.3))(vue@3.5.30(typescript@6.0.3)):
+  vitepress-openapi@0.2.1(vitepress@1.6.3(@algolia/client-search@5.50.2)(@types/node@25.6.0)(jwt-decode@4.0.0)(lightningcss@1.33.0)(postcss@8.5.18)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(search-insights@2.17.3)(typescript@6.0.3))(vue@3.5.30(typescript@6.0.3)):
     dependencies:
       '@vueuse/core': 14.4.0(vue@3.5.30(typescript@6.0.3))
       class-variance-authority: 0.7.1

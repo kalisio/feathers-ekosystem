@@ -1,5 +1,5 @@
 # meta-workspace version: 0.11.0
-# meta-workspace synced at: 2026-11-28T18:07:12.880Z
+# meta-workspace synced at: 2026-11-29T22:22:56.199Z
 
 packages:
   - packages/**
@@ -267,6 +267,7 @@ catalog:
   zod: 4.4.3
 disallowWorkspaceCycles: true
 overrides:
+  '@kalisio/common-authorization': link:../common-ekosystem/packages/common-authorization
   '@xmldom/xmldom@<0.8.4': '>=0.8.15 <0.9'
   brace-expansion@1.1.14: 1.1.18
   engine.io@6.6.6: 6.6.7

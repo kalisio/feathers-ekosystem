@@ -1,0 +1,2 @@
+overrides:
+  '@kalisio/common-authorization': 'link:../common-ekosystem/packages/common-authorization'
