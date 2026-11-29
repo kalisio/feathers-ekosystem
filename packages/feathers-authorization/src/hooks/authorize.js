@@ -92,12 +92,6 @@ function hasServiceAccess (ability, path) {
   return [path].flat().some(candidate => permissions.can(ability, 'service', candidate))
 }
 
-// Combined through $and rather than merged, so that no condition of the client can replace a permission one
-function restrictQuery (query = {}, filter) {
-  const conjuncts = is.nil(query.$and) ? [] : [query.$and].flat()
-  return { ...query, $and: [...conjuncts, filter] }
-}
-
 // Same shape as the page of a Feathers adapter, the limit being computed as getLimit does in adapter-commons
 function emptyResult ({ params, service }) {
   const paginate = params.paginate !== undefined ? params.paginate : service.options?.paginate
@@ -117,12 +111,16 @@ function checkWithoutId (context, ability, { subjectType, attributes }) {
   // Custom methods are checked as create, against the data they receive
   if (method === 'create' || !STANDARD_METHODS.has(method)) {
     const items = is.array(data) ? data : [data]
-    const allowed = items.every(item => is.object(item) && !is.array(item)
-      ? isAllowedOn(ability, method, subjectType, item, attributes,
-        method === 'create' ? Object.keys(item).filter(key => key !== getIdField(service)) : [])
-      : isUnconditional(ability, method, subjectType, attributes))
+    const allowed = items.every(item => {
+      if (!is.object(item) || is.array(item)) {
+        return isUnconditional(ability, method, subjectType, attributes)
+      }
+      const fields = method === 'create'
+        ? Object.keys(item).filter(key => key !== getIdField(service))
+        : []
+      return isAllowedOn(ability, method, subjectType, item, attributes, fields)
+    })
     if (!allowed) throw forbidden(method, subjectType)
-    return
   }
   // Patching several items cannot be checked as written without fetching them: only an unconditional access is
   if (method === 'patch') {
@@ -139,7 +137,12 @@ function checkWithoutId (context, ability, { subjectType, attributes }) {
     context.result = emptyResult(context)
     return
   }
-  if (is.nonEmptyObject(filter)) params.query = restrictQuery(params.query, filter)
+  if (is.nonEmptyObject(filter)) {
+    const query = params.query ?? {}
+    // Combine conditions through $and to prevent client conditions from overriding permissions
+    const conjuncts = is.nil(query.$and) ? [] : [query.$and].flat()
+    params.query = { ...query, $and: [...conjuncts, filter] }
+  }
 }
 
 // Calls whose request is resolved by the resolveAuthorization hook
