@@ -67,8 +67,8 @@ catalogs:
       specifier: 5.0.50
       version: 5.0.50
     '@kalisio/common-core':
-      specifier: 1.0.1
-      version: 1.0.1
+      specifier: 1.2.0
+      version: 1.2.0
     '@kalisio/vitepress-theme':
       specifier: 2.2.1
       version: 2.2.1
@@ -139,8 +139,8 @@ catalogs:
       specifier: 10.8.0
       version: 10.8.0
     moment:
-      specifier: 2.30.1
-      version: 2.30.1
+      specifier: 2.31.0
+      version: 2.31.0
     mongodb:
       specifier: 6.20.0
       version: 6.20.0
@@ -339,16 +339,16 @@ importers:
         version: link:../../packages/feathers-tasks
       '@pdfme/common':
         specifier: 'catalog:'
-        version: 5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))
+        version: 5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))
       '@pdfme/generator':
         specifier: 'catalog:'
-        version: 5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))(@pdfme/schemas@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))))
+        version: 5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))(@pdfme/schemas@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))))
       '@pdfme/schemas':
         specifier: 'catalog:'
-        version: 5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))
+        version: 5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))
       '@pdfme/ui':
         specifier: 'catalog:'
-        version: 5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))(@pdfme/schemas@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))))(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)
+        version: 5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))(@pdfme/schemas@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))))(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)
       lodash:
         specifier: 'catalog:'
         version: 4.18.1
@@ -489,7 +489,7 @@ importers:
         version: link:../../../common-ekosystem/packages/common-authorization
       '@kalisio/common-core':
         specifier: 'catalog:'
-        version: 1.0.1(ajv@8.20.0)(lodash-es@4.18.1)(mathjs@15.2.0)(moment@2.30.1)(papaparse@5.7.0)(sanitize-html@2.17.4)(sift@17.1.3)
+        version: 1.2.0(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(lodash-es@4.18.1)(mathjs@15.2.0)(moment@2.30.1)(papaparse@5.7.0)(sanitize-html@2.17.4)(sift@17.1.3)
     devDependencies:
       '@feathersjs/feathers':
         specifier: 'catalog:'
@@ -588,7 +588,7 @@ importers:
         version: 5.0.50
       '@kalisio/common-core':
         specifier: 'catalog:'
-        version: 1.0.1(ajv@8.20.0)(lodash-es@4.18.1)(mathjs@15.2.0)(moment@2.30.1)(papaparse@5.7.0)(sanitize-html@2.17.4)(sift@17.1.3)
+        version: 1.2.0(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(lodash-es@4.18.1)(mathjs@15.2.0)(moment@2.30.1)(papaparse@5.7.0)(sanitize-html@2.17.4)(sift@17.1.3)
       '@kalisio/feathers-s3':
         specifier: 'workspace:'
         version: link:../feathers-s3
@@ -730,7 +730,7 @@ importers:
         version: 5.0.50
       '@kalisio/common-core':
         specifier: 'catalog:'
-        version: 1.0.1(ajv@8.20.0)(lodash-es@4.18.1)(mathjs@15.2.0)(moment@2.30.1)(papaparse@5.7.0)(sanitize-html@2.17.4)(sift@17.1.3)
+        version: 1.2.0(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(lodash-es@4.18.1)(mathjs@15.2.0)(moment@2.31.0)(papaparse@5.7.0)(sanitize-html@2.17.4)(sift@17.1.3)
       debug:
         specifier: 'catalog:'
         version: 4.4.3
@@ -739,7 +739,7 @@ importers:
         version: 4.18.1
       moment:
         specifier: 'catalog:'
-        version: 2.30.1
+        version: 2.31.0
     devDependencies:
       '@feathersjs/client':
         specifier: 'catalog:'
@@ -1953,12 +1953,15 @@ packages:
     peerDependencies:
       jsep: ^0.4.0||^1.0.0
 
-  '@kalisio/common-core@1.0.1':
-    resolution: {integrity: sha512-ZYPJKoLNUek1bHWK1J7+cucVPsSg8T/Fy+hO7CZh1KZKsn+9eyA/Ob1tNKes0MdcAEdXBEUL2NfNTI6aXYcrLg==}
-    engines: {node: '>=20'}
+  '@kalisio/common-core@1.2.0':
+    resolution: {integrity: sha512-16pmUccXpgg3D4875cLOrTH0w0U10rs94ZWqBP5vFrbUOaLDoGgAyEt+1gil8wREz1sGgFB9LW/jIs6znwj0Vw==}
+    engines: {node: '>=24'}
     peerDependencies:
       '@xmldom/xmldom': 0.9.12
       ajv: 8.20.0
+      ajv-formats: 3.0.1
+      ajv-i18n: 4.2.0
+      ajv-keywords: 5.1.0
       fast-xml-parser: 5.11.1
       js-yaml: 5.4.3
       lodash-es: 4.18.1
@@ -1971,6 +1974,12 @@ packages:
       '@xmldom/xmldom':
         optional: true
       ajv:
+        optional: true
+      ajv-formats:
+        optional: true
+      ajv-i18n:
+        optional: true
+      ajv-keywords:
         optional: true
       fast-xml-parser:
         optional: true
@@ -5627,6 +5636,9 @@ packages:
   moment@2.30.1:
     resolution: {integrity: sha512-uEmtNhbDOrWPFS+hdjFCBfy9f2YoyzRpwcl+DqpC6taX21FzsTLQVbMV/W7PzNSX6x/bhC1zA3c2UQ5NzH6how==}
 
+  moment@2.31.0:
+    resolution: {integrity: sha512-0acOTfMiWOheYS4eoWb80yYMb/JLvVv9SHbs2PehaDzfUG0Bw855SKyk0IKTnPGa5+U2bmi3W68l1+sGLX/pvw==}
+
   mongodb-connection-string-url@3.0.2:
     resolution: {integrity: sha512-rMO7CGo/9BFwyZABcKAWL8UJwH/Kc2x0g72uhDWzG48URRax5TCIcJ7Rc3RZqffZzO/Gwff/jyKwCU9TN8gehA==}
 
@@ -8756,12 +8768,24 @@ snapshots:
     dependencies:
       jsep: 1.4.0
 
-  '@kalisio/common-core@1.0.1(ajv@8.20.0)(lodash-es@4.18.1)(mathjs@15.2.0)(moment@2.30.1)(papaparse@5.7.0)(sanitize-html@2.17.4)(sift@17.1.3)':
+  '@kalisio/common-core@1.2.0(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(lodash-es@4.18.1)(mathjs@15.2.0)(moment@2.30.1)(papaparse@5.7.0)(sanitize-html@2.17.4)(sift@17.1.3)':
     optionalDependencies:
       ajv: 8.20.0
+      ajv-formats: 3.0.1(ajv@8.20.0)
       lodash-es: 4.18.1
       mathjs: 15.2.0
       moment: 2.30.1
+      papaparse: 5.7.0
+      sanitize-html: 2.17.4
+      sift: 17.1.3
+
+  '@kalisio/common-core@1.2.0(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(lodash-es@4.18.1)(mathjs@15.2.0)(moment@2.31.0)(papaparse@5.7.0)(sanitize-html@2.17.4)(sift@17.1.3)':
+    optionalDependencies:
+      ajv: 8.20.0
+      ajv-formats: 3.0.1(ajv@8.20.0)
+      lodash-es: 4.18.1
+      mathjs: 15.2.0
+      moment: 2.31.0
       papaparse: 5.7.0
       sanitize-html: 2.17.4
       sift: 17.1.3
@@ -9075,20 +9099,20 @@ snapshots:
     dependencies:
       pako: 1.0.11
 
-  '@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))':
+  '@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))':
     dependencies:
       '@pdfme/pdf-lib': 1.18.4
       acorn: 8.16.0
-      antd: 5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      antd: 5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       buffer: 6.0.3
-      form-render: 2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      form-render: 2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       zod: 3.25.76
 
-  '@pdfme/generator@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))(@pdfme/schemas@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))))':
+  '@pdfme/generator@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))(@pdfme/schemas@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))))':
     dependencies:
-      '@pdfme/common': 5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))
+      '@pdfme/common': 5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))
       '@pdfme/pdf-lib': 1.18.4
-      '@pdfme/schemas': 5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))
+      '@pdfme/schemas': 5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))
       atob: 2.1.2
       fontkit: 2.0.4
 
@@ -9100,9 +9124,9 @@ snapshots:
       node-html-better-parser: 1.5.8
       pako: 1.0.11
 
-  '@pdfme/schemas@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))':
+  '@pdfme/schemas@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))':
     dependencies:
-      '@pdfme/common': 5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))
+      '@pdfme/common': 5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))
       '@pdfme/pdf-lib': 1.18.4
       air-datepicker: 3.6.0
       bwip-js: 4.10.1
@@ -9110,16 +9134,16 @@ snapshots:
       fast-xml-parser: 4.5.7
       fontkit: 2.0.4
 
-  '@pdfme/ui@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))(@pdfme/schemas@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))))(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)':
+  '@pdfme/ui@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))(@pdfme/schemas@5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))))(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)':
     dependencies:
       '@ant-design/icons': 5.6.1(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       '@dnd-kit/core': 6.3.1(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       '@dnd-kit/sortable': 7.0.2(@dnd-kit/core@6.3.1(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react@16.14.0)
-      '@pdfme/common': 5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))
-      '@pdfme/schemas': 5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))
+      '@pdfme/common': 5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0))
+      '@pdfme/schemas': 5.2.0(@pdfme/common@5.2.0(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)))
       '@scena/react-guides': 0.16.0
-      antd: 5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
-      form-render: 2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      antd: 5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      form-render: 2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       hotkeys-js: 3.13.15
       pdfjs-dist: 4.10.38
       react: 16.14.0
@@ -10161,7 +10185,7 @@ snapshots:
 
   ansi-styles@6.2.3: {}
 
-  antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
+  antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
     dependencies:
       '@ant-design/colors': 7.2.1
       '@ant-design/cssinjs': 1.24.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
@@ -10193,7 +10217,7 @@ snapshots:
       rc-motion: 2.9.5(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       rc-notification: 5.6.4(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       rc-pagination: 5.1.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
-      rc-picker: 4.11.3(date-fns@4.1.0)(dayjs@1.11.20)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      rc-picker: 4.11.3(date-fns@4.1.0)(dayjs@1.11.20)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       rc-progress: 4.0.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       rc-rate: 2.13.1(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       rc-resize-observer: 1.4.3(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
@@ -11796,11 +11820,11 @@ snapshots:
       hasown: 2.0.4
       mime-types: 2.1.35
 
-  form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
+  form-render@2.5.6(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
     dependencies:
       '@ant-design/icons': 4.8.3(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       ahooks: 3.9.7(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
-      antd: 5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      antd: 5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       async-validator: 3.5.2
       classnames: 2.5.1
       color: 3.2.1
@@ -11809,7 +11833,7 @@ snapshots:
       rc-color-picker: 1.2.6(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       react: 16.14.0
       react-dom: 16.14.0(react@16.14.0)
-      virtualizedtableforantd4: 1.3.2(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      virtualizedtableforantd4: 1.3.2(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       zustand: 4.5.7(react@16.14.0)
     transitivePeerDependencies:
       - '@types/react'
@@ -12936,6 +12960,8 @@ snapshots:
 
   moment@2.30.1: {}
 
+  moment@2.31.0: {}
+
   mongodb-connection-string-url@3.0.2:
     dependencies:
       '@types/whatwg-url': 11.0.5
@@ -13558,7 +13584,7 @@ snapshots:
       react: 16.14.0
       react-dom: 16.14.0(react@16.14.0)
 
-  rc-picker@4.11.3(date-fns@4.1.0)(dayjs@1.11.20)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
+  rc-picker@4.11.3(date-fns@4.1.0)(dayjs@1.11.20)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
     dependencies:
       '@babel/runtime': 7.29.2
       '@rc-component/trigger': 2.3.1(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
@@ -13572,7 +13598,7 @@ snapshots:
       date-fns: 4.1.0
       dayjs: 1.11.20
       luxon: 3.7.2
-      moment: 2.30.1
+      moment: 2.31.0
 
   rc-progress@4.0.0(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
     dependencies:
@@ -14835,9 +14861,9 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  virtualizedtableforantd4@1.3.2(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
+  virtualizedtableforantd4@1.3.2(antd@5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0))(react-dom@16.14.0(react@16.14.0))(react@16.14.0):
     dependencies:
-      antd: 5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.30.1)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
+      antd: 5.29.3(date-fns@4.1.0)(luxon@3.7.2)(moment@2.31.0)(react-dom@16.14.0(react@16.14.0))(react@16.14.0)
       react: 16.14.0
       react-dom: 16.14.0(react@16.14.0)
 

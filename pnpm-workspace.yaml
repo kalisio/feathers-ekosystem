@@ -1,5 +1,5 @@
 # meta-workspace version: 0.11.0
-# meta-workspace synced at: 2026-11-29T22:22:56.199Z
+# meta-workspace synced at: 2026-12-02T09:41:15.970Z
 
 packages:
   - packages/**
@@ -54,9 +54,11 @@ catalog:
   '@feathersjs/schema': 5.0.50
   '@feathersjs/socketio-client': 5.0.50
   '@feathersjs/socketio': 5.0.50
-  '@kalisio/common-core': 1.0.1
-  '@kalisio/common-geospatial': 1.0.1
-  '@kalisio/common-graphics': 1.0.1
+  '@kalisio/common-authorization': 1.2.0
+  '@kalisio/common-core': 1.2.0
+  '@kalisio/common-geospatial': 1.2.0
+  '@kalisio/common-graphics': 1.2.0
+  '@kalisio/common-time': 1.2.0
   '@kalisio/feathers-automerge': 0.4.0
   '@kalisio/feathers-automerge-server': 0.4.0
   '@kalisio/feathers-distributed': 3.1.0
@@ -197,8 +199,8 @@ catalog:
   memory-blob-store: 5.0.1
   mermaid: 10.8.0
   minimatch: 10.2.5
-  moment: 2.30.1
-  moment-timezone: 0.6.0
+  moment: 2.31.0
+  moment-timezone: 0.6.6
   mongodb: 6.20.0
   mubsub-es: 2.2.0
   nock: 14.0.13
@@ -246,7 +248,7 @@ catalog:
   vitest: 5.1.0
   vue: 3.5.30
   vue-eslint-parser: 10.2.0
-  vue-i18n: 11.3.0
+  vue-i18n: 11.4.24
   vue-router: 5.0.3
   vue-router-mock: 2.0.2
   web-push: 3.6.5
