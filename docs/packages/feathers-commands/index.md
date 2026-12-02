@@ -78,6 +78,33 @@ app.service('api/commands').hooks({ before: { create: [authorise] } })
 
 The commands service is a regular Feathers service, it can be exposed over REST or websockets and distributed with [feathers-distributed](../feathers-distributed/) so that remote applications, such as the Kalisio MCP hub, list and execute the commands. Its events are not distributed.
 
+## Commands of an OpenAPI definition
+
+The operations of an API described by an [OpenAPI](https://www.openapis.org/) definition can be exposed as commands executed by HTTP requests to the API:
+
+```js
+import { registerOpenApiCommandsService, sendOpenApiRequest } from '@kalisio/feathers-commands/server'
+
+const definition = await sendOpenApiRequest({ url: 'https://api.kalisio.com/kfs' }, { path: '/definition' }, accessToken)
+registerOpenApiCommandsService(app, definition, {
+  path: 'kfs/commands',
+  url: 'https://api.kalisio.com/kfs',
+  // IDs of the operations to include and/or exclude, all of them by default
+  include: ['getFeatures', 'getFeature', 'searchFeatures'],
+  exclude: ['searchFeatures'],
+  // Forward the access token of the caller as bearer token, true by default
+  forwardToken: true,
+  // Added to every request, eg a service token instead of the caller one
+  query: {},
+  headers: {}
+})
+```
+
+- Each operation becomes a command named after its operation ID, its effects follow the HTTP method: `GET` read, `DELETE` destructive, others write.
+- The input of a command is made of the parameters of the operation, plus a `body` for a JSON request body, internal references being resolved.
+- Query parameters use the form style, eg `bbox=1,2,3,4` for an array with `explode: false`, and HTTP errors are mapped to Feathers errors, eg 404 to `NotFound`.
+- `createOpenApiCommands(definition, options)` and `createOpenApiRegistry(definition, options)` only create the command descriptors or the registry.
+
 ## Client commands
 
 Commands whose target is `client` run in the browser of the caller, eg to show a layer on its map:
