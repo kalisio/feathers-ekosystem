@@ -1,5 +1,4 @@
 import _ from 'lodash'
-import moment from 'moment'
 import createDebug from 'debug'
 import { GetObjectCommand } from '@aws-sdk/client-s3'
 
@@ -22,8 +21,7 @@ export function getObject (service) {
     // Run the command
     try {
       const result = await service.s3Client.send(getCommand)
-      // FIXME: not sure how to get an exhaustive list of headers
-      // Not directly provided in the GetObjectCommandOutput
+      // Forward only the HTTP headers relevant to serving the object
       const headers = {
         'Accept-Ranges': result.AcceptRanges,
         'Cache-Control': result.CacheControl,
@@ -43,7 +41,7 @@ export function getObject (service) {
       keys.forEach(key => {
         const value = headers[key]
         if (_.isNil(value)) delete headers[key]
-        else if (value instanceof Date) headers[key] = moment(value).utc().format('ddd, DD MMM YYYY HH:mm:ss [GMT]')
+        else if (value instanceof Date) headers[key] = value.toUTCString()
       })
       res.set(headers)
       res.status(_.get(result, '$metadata.httpStatusCode', 200))
