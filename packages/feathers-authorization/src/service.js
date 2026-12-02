@@ -1,13 +1,13 @@
-import { Authorization } from '@kalisio/common-authorization'
 import { assert, conform, ensure, has, is, match, optional } from '@kalisio/common-core/predicates'
 import { getLogger } from '@kalisio/common-core/runtime'
+import { Authorization } from '@kalisio/common-authorization'
 import { sameId } from './ids.js'
 import { getAuthorizationRequest } from './request.js'
 
 const logger = getLogger('feathers-authorization').getChild('service')
 
 // A plain identifier, so that a scope can target neither a nested field nor a database operator
-const SCOPE_NAME_PATTERN = /^[a-zA-Z_][a-zA-Z0-9_]*$/
+const SCOPE_NAME_PATTERN = /^[a-zA-Z_]\w*$/
 // safePropertyName also rejects names with a special meaning on objects, such as __proto__ or toString
 const isScopeName = value => is.safePropertyName(value) && match.pattern(value, SCOPE_NAME_PATTERN)
 
@@ -28,8 +28,10 @@ function getEntries (subject, scope) {
 
 // getContext is the only source of the stored context: one held by the resource or a previous entry is replaced
 function toEntry (base, permissions, context) {
-  const { context: previous, ...entry } = base
-  return is.defined(context) ? { ...entry, permissions, context } : { ...entry, permissions }
+  const entry = { ...base, permissions }
+  delete entry.context
+  if (is.defined(context)) entry.context = context
+  return entry
 }
 
 // The request resolved for this call by the resolveAuthorization hook, then authorized by the authorize hook for an
