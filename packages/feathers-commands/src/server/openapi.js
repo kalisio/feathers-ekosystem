@@ -12,7 +12,7 @@ const HTTP_METHOD_EFFECTS = { get: 'read', delete: 'destructive' }
 
 // Replace internal references, eg { $ref: '#/components/parameters/limit' }, by their value.
 // Recursive references are kept as is as they cannot be inlined.
-export function resolveReferences (definition, value, references = []) {
+function resolveReferences (definition, value, references = []) {
   if (Array.isArray(value)) return _.map(value, item => resolveReferences(definition, item, references))
   if (!_.isPlainObject(value)) return value
   if (_.isString(value.$ref)) {
@@ -25,7 +25,7 @@ export function resolveReferences (definition, value, references = []) {
 
 // Query parameters use the form style: arrays are repeated unless explode is false, eg bbox=1,2,3,4,
 // and objects are exploded as name/value pairs, eg properties: { status: 'active' } => status=active
-export function appendQueryParameter (searchParams, parameter, value) {
+function appendQueryParameter (searchParams, parameter, value) {
   if (_.isNil(value)) return
   if (_.isPlainObject(value)) _.forOwn(value, (item, key) => searchParams.append(key, item))
   else if (Array.isArray(value) && (parameter.explode === false)) searchParams.append(parameter.name, _.join(value, ','))
@@ -59,7 +59,7 @@ export async function sendOpenApiRequest (options, { method = 'get', path, query
 }
 
 // Command executing an operation of an API, its input being the parameters of the operation and its JSON body if any
-export function createOpenApiCommand (options, method, path, operation) {
+function createOpenApiCommand (options, method, path, operation) {
   const name = isValidCommandName(operation.operationId) ? operation.operationId : _.camelCase(operation.operationId || `${method} ${path}`)
   const parameters = _.get(operation, 'parameters', [])
   const inputSchema = { type: 'object', properties: {}, required: [] }

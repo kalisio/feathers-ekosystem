@@ -3,7 +3,7 @@ import http from 'node:http'
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
 import { feathers } from '@feathersjs/feathers'
 import {
-  resolveReferences, appendQueryParameter, sendOpenApiRequest, createOpenApiCommands, createOpenApiRegistry, registerOpenApiCommandsService
+  sendOpenApiRequest, createOpenApiCommands, createOpenApiRegistry, registerOpenApiCommandsService
 } from '@kalisio/feathers-commands/server'
 
 const definition = {
@@ -20,6 +20,7 @@ const definition = {
           { $ref: '#/components/parameters/collectionId' },
           { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1 } },
           { name: 'bbox', in: 'query', description: 'Bounding box', explode: false, schema: { type: 'array', items: { type: 'number' } } },
+          { name: 'id', in: 'query', schema: { type: 'array', items: { type: 'string' } } },
           { name: 'properties', in: 'query', explode: true, schema: { type: 'object' } }
         ]
       },
@@ -79,18 +80,6 @@ describe('openapi', () => {
     stub.requests = []
   })
 
-  it('resolves references and serializes query parameters', () => {
-    const recursiveDefinition = { components: { schemas: { node: { type: 'object', properties: { child: { $ref: '#/components/schemas/node' } } } } } }
-    expect(resolveReferences(recursiveDefinition, { $ref: '#/components/schemas/node' }).properties.child).toEqual({ $ref: '#/components/schemas/node' })
-    const searchParams = new URLSearchParams()
-    appendQueryParameter(searchParams, { name: 'bbox', explode: false }, [1, 2, 3, 4])
-    appendQueryParameter(searchParams, { name: 'id' }, ['a', 'b'])
-    appendQueryParameter(searchParams, { name: 'properties', explode: true }, { status: 'active' })
-    appendQueryParameter(searchParams, { name: 'limit' }, 10)
-    appendQueryParameter(searchParams, { name: 'none' }, undefined)
-    expect(searchParams.toString()).toBe('bbox=1%2C2%2C3%2C4&id=a&id=b&status=active&limit=10')
-  })
-
   it('creates commands from the operations of a definition', () => {
     const commands = _.keyBy(createOpenApiCommands(definition), 'name')
     expect(_.keys(commands)).toEqual(['getLandingPage', 'getFeatures', 'searchFeatures', 'deleteCollectionsCollectionIdItems'])
@@ -106,6 +95,12 @@ describe('openapi', () => {
     expect(_.map(createOpenApiCommands(definition, { exclude: ['searchFeatures', 'deleteCollectionsCollectionIdItems'] }), 'name')).toEqual(['getLandingPage', 'getFeatures'])
     expect(_.map(createOpenApiCommands(definition, { include: ['getFeatures', 'searchFeatures'], exclude: ['searchFeatures'] }), 'name')).toEqual(['getFeatures'])
     expect(createOpenApiRegistry({}).list()).toEqual([])
+    // Recursive references are kept as is as they cannot be inlined
+    const recursiveDefinition = {
+      paths: { '/nodes': { post: { operationId: 'createNode', requestBody: { content: { 'application/json': { schema: { $ref: '#/components/schemas/node' } } } } } } },
+      components: { schemas: { node: { type: 'object', properties: { child: { $ref: '#/components/schemas/node' } } } } }
+    }
+    expect(createOpenApiCommands(recursiveDefinition)[0].inputSchema.properties.body.properties.child).toEqual({ $ref: '#/components/schemas/node' })
   })
 
   it('executes operations with the caller token', async () => {
@@ -115,12 +110,13 @@ describe('openapi', () => {
     const params = { authentication: { strategy: 'jwt', accessToken: 'caller-token' } }
     const result = await service.create({
       name: 'getFeatures',
-      arguments: { collectionId: 'hubeau stations', limit: 2, bbox: [-5.14, 41.33, 9.56, 51.09], properties: { status: 'active' } }
+      arguments: { collectionId: 'hubeau stations', limit: 2, bbox: [-5.14, 41.33, 9.56, 51.09], id: ['a', 'b'], properties: { status: 'active' } }
     }, params)
     expect(result).toEqual({ name: 'getFeatures', result: { path: '/api/collections/hubeau%20stations/items' } })
     let request = _.last(stub.requests)
     expect(request.method).toBe('GET')
-    expect(Object.fromEntries(request.url.searchParams)).toEqual({ limit: '2', bbox: '-5.14,41.33,9.56,51.09', status: 'active' })
+    // Query parameters use the form style
+    expect(request.url.search).toBe('?limit=2&bbox=-5.14%2C41.33%2C9.56%2C51.09&id=a&id=b&status=active')
     expect(request.headers.authorization).toBe('Bearer caller-token')
     const filter = { op: 'gt', args: [{ property: 'temperature' }, 20] }
     await service.create({ name: 'searchFeatures', arguments: { collectionId: 'layer', body: filter } }, params)
