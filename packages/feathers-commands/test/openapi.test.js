@@ -52,6 +52,16 @@ function createApiStub () {
         response.writeHead(404, { 'content-type': 'application/json' })
         return response.end(JSON.stringify({ name: 'NotFound', message: 'Cannot find collection missing' }))
       }
+      // Errors of FastAPI services
+      if (url.pathname === '/api/collections/fastapi/items') {
+        const details = {
+          missing: { error_code: 'DATASET_NOT_FOUND', message: 'Dataset missing not found.' },
+          internal: 'An internal error occurred',
+          invalid: [{ loc: ['query', 'limit'], msg: 'Input should be a valid integer' }, { msg: 'Field required' }]
+        }
+        response.writeHead(400, { 'content-type': 'application/json' })
+        return response.end(JSON.stringify({ detail: details[url.searchParams.get('id')] }))
+      }
       if (url.pathname === '/api/') {
         response.writeHead(503)
         return response.end('Unavailable')
@@ -126,6 +136,10 @@ describe('openapi', () => {
     await expect(service.create({ name: 'getFeatures', arguments: { limit: 0 } }, params)).rejects.toThrow(/^Invalid input for command getFeatures/)
     await expect(service.create({ name: 'getFeatures', arguments: { collectionId: 'missing' } }, params)).rejects.toMatchObject({ name: 'NotFound', message: 'Cannot find collection missing' })
     await expect(service.create({ name: 'getLandingPage' }, params)).rejects.toMatchObject({ name: 'Unavailable', message: 'Unavailable' })
+    const getFastApiError = (id) => service.create({ name: 'getFeatures', arguments: { collectionId: 'fastapi', id: [id] } }, params)
+    await expect(getFastApiError('missing')).rejects.toMatchObject({ name: 'BadRequest', message: 'Dataset missing not found.' })
+    await expect(getFastApiError('internal')).rejects.toMatchObject({ message: 'An internal error occurred' })
+    await expect(getFastApiError('invalid')).rejects.toMatchObject({ message: 'query.limit: Input should be a valid integer, Field required' })
   })
 
   it('uses a service token', async () => {

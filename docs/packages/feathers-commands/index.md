@@ -102,7 +102,7 @@ registerOpenApiCommandsService(app, definition, {
 
 - Each operation becomes a command named after its operation ID, its effects follow the HTTP method: `GET` read, `DELETE` destructive, others write.
 - The input of a command is made of the parameters of the operation, plus a `body` for a JSON request body, internal references being resolved.
-- Query parameters use the form style, eg `bbox=1,2,3,4` for an array with `explode: false`, and HTTP errors are mapped to Feathers errors, eg 404 to `NotFound`.
+- Query parameters use the form style, eg `bbox=1,2,3,4` for an array with `explode: false`, and HTTP errors are mapped to Feathers errors, eg 404 to `NotFound`, with the message of the response, eg `message` for Feathers services or `detail` for FastAPI services.
 - `createOpenApiCommands(definition, options)` and `createOpenApiRegistry(definition, options)` only create the command descriptors or the registry.
 
 ## Client commands

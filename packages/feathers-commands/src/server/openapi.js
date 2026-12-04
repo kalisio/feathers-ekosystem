@@ -32,6 +32,15 @@ function appendQueryParameter (searchParams, parameter, value) {
   else _.forEach(_.castArray(value), item => searchParams.append(parameter.name, item))
 }
 
+// Message of an error response, eg { message } for Feathers services or { detail } for FastAPI services,
+// the detail being a message, an object with a message or a list of validation errors with their location
+function getErrorMessage (data, text) {
+  const detail = _.get(data, 'detail')
+  if (_.isString(detail)) return detail
+  if (Array.isArray(detail)) return _.join(_.map(detail, error => _.join(_.compact([_.join(error.loc, '.'), error.msg]), ': ')), ', ')
+  return _.get(data, 'message') || _.get(detail, 'message') || _.truncate(text, { length: 500 })
+}
+
 // Send a request to an API with the static query parameters and headers of the options, eg a service token,
 // the access token of the caller being forwarded as bearer token unless disabled, eg when a service token is used.
 // Options are { url, forwardToken, query, headers }, the URL being the base URL of the API.
@@ -53,7 +62,7 @@ export async function sendOpenApiRequest (options, { method = 'get', path, query
   if (!response.ok) {
     // Map HTTP errors to Feathers errors, eg 404 => NotFound
     const ErrorType = _.get(errors.errors, response.status, errors.GeneralError)
-    throw new ErrorType(_.get(data, 'message', _.truncate(text, { length: 500 })))
+    throw new ErrorType(getErrorMessage(data, text))
   }
   return data
 }
