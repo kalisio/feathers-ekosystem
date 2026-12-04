@@ -6,10 +6,7 @@ import { TaskService, createQueue, createWorker, setupQueueEvents, setupDashboar
 import { generate } from '@pdfme/generator'
 import { text, image, rectangle } from '@pdfme/schemas'
 import { readFileSync, readdirSync } from 'node:fs'
-import { join, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
-
-const __dirname = dirname(fileURLToPath(import.meta.url))
+import { join } from 'node:path'
 
 // Data
 const port = process.env.SERVER_PORT || 3030
@@ -21,7 +18,7 @@ const redis = { host: redisHost, port: redisPort }
 const pdfPlugins = { text, image, rectangle }
 
 // Templates PDFME
-const templatesDir = join(__dirname, 'templates')
+const templatesDir = join(import.meta.dirname, 'templates')
 
 function loadTemplate (name) {
   return JSON.parse(readFileSync(join(templatesDir, `${name}.json`), 'utf-8'))

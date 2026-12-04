@@ -5,15 +5,12 @@ import { MemoryService } from '@feathersjs/memory'
 import { TaskService, createQueue, setupDashboard } from '@kalisio/feathers-tasks'
 import { QueueEvents } from 'bullmq'
 import { readFile } from 'fs/promises'
-import { fileURLToPath } from 'url'
-import { dirname, join } from 'path'
+import { join } from 'path'
 
 import { WorkflowsService } from './workflows.service.js'
 import { RunnersService } from './runners.service.js'
 import { DockerDispatcher } from './dispatchers/docker.js'
 import { KubernetesDispatcher } from './dispatchers/kubernetes.js'
-
-const __dirname = dirname(fileURLToPath(import.meta.url))
 
 const port = Number(process.env.SERVER_PORT) || 3030
 const redis = {
@@ -199,7 +196,7 @@ app.listen(port).then(async () => {
 
   if (process.env.AUTORUN) {
     console.log('── AUTORUN — launching example workflow ──────────────────────')
-    const bpmnFile = join(__dirname, '..', 'workflows', 'example.bpmn')
+    const bpmnFile = join(import.meta.dirname, '..', 'workflows', 'example.bpmn')
     const bpmnXml = await readFile(bpmnFile, 'utf-8')
     const wf = await app.service('workflows').create({
       name: 'Example workflow (auto)',
