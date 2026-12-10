@@ -3,15 +3,12 @@ import { randomUUID } from 'node:crypto'
 import errors from '@feathersjs/errors'
 import makeDebug from 'debug'
 import { serializeCommand, validateCommandInput } from '../common/index.js'
+import { getUserChannelName, getClientChannelName } from './channels.js'
 
-const { BadRequest, GeneralError, NotAuthenticated, NotFound, NotImplemented, Timeout } = errors
+const { BadRequest, GeneralError, NotAuthenticated, NotFound, NotImplemented, Timeout, Unavailable } = errors
 const debug = makeDebug('feathers-commands:service')
 
 const DEFAULT_TIMEOUT = 30000
-
-export function getUserChannelName (userId) {
-  return `users/${userId}`
-}
 
 function getUserId (params) {
   const userId = _.get(params, 'user._id')
@@ -25,7 +22,8 @@ function getUserId (params) {
 //   eg so that generic authorisation hooks can fetch it before a patch
 // - create({ name, arguments }) validates the input then executes a command and resolves with { name, result }:
 //   server commands are executed by their descriptor, client commands are sent with a 'command' event
-//   to the connected clients of the user, the first outcome sent back by one of them being the result
+//   to the target client of the user when the clients option is set (see CommandClientsService), eg the browser window
+//   driven by an AI agent, otherwise to the connected clients of the user, the first outcome sent back being the result
 // - patch(id, { result } | { error }) is used by a client to send back the outcome of a client command
 // Permissions are left to the application, eg with hooks on the commands service checking its own abilities.
 // The service can be distributed (eg with feathers-distributed) so that remote apps such as the MCP hub use it.
@@ -34,6 +32,8 @@ export class CommandsService {
     if (!options.registry) throw new Error('The commands service requires a registry')
     this.registry = options.registry
     this.timeout = _.get(options, 'timeout', DEFAULT_TIMEOUT)
+    // Clients of users with their target, eg the command clients service, otherwise commands go to all the clients of a user
+    this.clients = options.clients
     // Client commands waiting for an outcome, indexed by ID
     this.pendingCommands = new Map()
   }
@@ -77,9 +77,15 @@ export class CommandsService {
     return { name: descriptor.name, result }
   }
 
-  // Send a command to the connected clients of the user then wait for the first outcome
+  // Send a command to the target client of the user, or to all its connected clients, then wait for the first outcome
   sendToClient (descriptor, input, params) {
     const command = { id: randomUUID(), userId: getUserId(params), name: descriptor.name, arguments: input }
+    if (this.clients) {
+      const target = this.clients.getTarget(command.userId)
+      // Fail immediately instead of waiting for the timeout
+      if (!target) return Promise.reject(new Unavailable(`No client of the user is connected to run command ${command.name}`))
+      command.clientId = target.id
+    }
     const outcome = new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pendingCommands.delete(command.id)
@@ -116,12 +122,12 @@ export function createCommandsService (options) {
 }
 
 // Events of the service only reach the connected clients of the user, whatever the app publishers:
-// commands go to their target user, other events (eg created with the result) to the calling user if any.
+// commands go to their target client if any otherwise to their target user, other events (eg created with the result) to the calling user if any.
 // The service publishers take precedence over app ones, eg broadcasting to all authenticated users.
 export function publishCommandsService (app, service) {
   // Channels are only available with a real-time transport
   if (!_.isFunction(service.publish)) return
-  service.publish('command', (command) => app.channel(getUserChannelName(command.userId)))
+  service.publish('command', (command) => app.channel(command.clientId ? getClientChannelName(command.clientId) : getUserChannelName(command.userId)))
   service.publish((data, context) => {
     const userId = _.get(context, 'params.user._id')
     return userId ? app.channel(getUserChannelName(userId)) : null

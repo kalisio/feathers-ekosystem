@@ -47,3 +47,69 @@ export function listenClientCommands (commandsService, options = {}) {
   commandsService.on('command', onCommand)
   return () => commandsService.removeListener('command', onCommand)
 }
+
+// Random ID of a client, crypto.randomUUID() being only available in secure contexts
+function generateClientId () {
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16))
+  return _.join(_.map(bytes, byte => _.padStart(byte.toString(16), 2, '0')), '')
+}
+
+// Register this client, eg a browser window, to the command clients service so that the client commands of its user
+// target it once it is the target, see CommandClientsService. Options:
+// - storage: where the client ID is kept, eg window.sessionStorage so that a window keeps its ID when reloaded, none by default
+// - storageKey: key of the client ID in the storage, defaults to 'command-client-id'
+// - target: whether the client becomes the target when registered for the first time, true by default
+// - onTargetChanged(isTarget): called whenever this client becomes or is no longer the target
+// The client has to be registered again whenever its connection is authenticated, eg on login or reconnection,
+// keeping its target state. Returns { getId, isTarget, register, makeTarget, stop }.
+export function createCommandClient (clientsService, options = {}) {
+  const { storage, storageKey = 'command-client-id', onTargetChanged, logger = console } = options
+  let clientId = (storage && storage.getItem(storageKey)) || generateClientId()
+  let isTarget = false
+  let wantsTarget = _.get(options, 'target', true)
+
+  function setClientId (newClientId) {
+    clientId = newClientId
+    if (storage) storage.setItem(storageKey, clientId)
+  }
+
+  function updateTarget (targetState) {
+    wantsTarget = targetState
+    if (isTarget === targetState) return
+    isTarget = targetState
+    if (_.isFunction(onTargetChanged)) onTargetChanged(isTarget)
+  }
+
+  function onTarget (event) {
+    updateTarget(event.id === clientId)
+  }
+
+  async function register () {
+    try {
+      const client = await clientsService.create({ id: clientId, target: wantsTarget })
+      updateTarget(client.target)
+    } catch (error) {
+      // The ID is used by another client, eg a duplicated browser tab having the same session storage
+      if (error.name === 'Conflict') {
+        setClientId(generateClientId())
+        return register()
+      }
+      logger.error('Cannot register command client', error)
+    }
+  }
+
+  async function makeTarget () {
+    const client = await clientsService.patch(clientId, { target: true })
+    updateTarget(client.target)
+  }
+
+  setClientId(clientId)
+  clientsService.on('target', onTarget)
+  return {
+    getId: () => clientId,
+    isTarget: () => isTarget,
+    register,
+    makeTarget,
+    stop: () => clientsService.removeListener('target', onTarget)
+  }
+}

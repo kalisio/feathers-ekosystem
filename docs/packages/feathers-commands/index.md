@@ -116,3 +116,41 @@ Commands whose target is `client` run in the browser of the caller, eg to show a
 Only the user a command was sent to can send back its outcome. The application must join the connections of each user to its `users/<userId>` channel and allow users to `patch` the commands service.
 
 The service publishes all its events itself, whatever the app publishers: `command` to its target user, others such as `created` to the calling user only, so that commands and results never reach other users. Pending client commands are kept in memory, so with several instances of the application the outcome must reach the instance that sent the command, eg with sticky sessions.
+
+### Target client
+
+A user might run the application in several browser windows, while an AI agent should drive a single one. With the `clients` option of the commands service, client commands only go to the **target client** of the user:
+
+```js
+import { registerCommandsService, registerCommandClientsService } from '@kalisio/feathers-commands/server'
+
+const clientsService = registerCommandClientsService(app) // command-clients service, not to be distributed
+registerCommandsService(app, { registry, clients: clientsService })
+```
+
+Each browser window registers its real-time connection with an ID it generates, kept in the session storage so that a reloaded window keeps it:
+
+```js
+import { createCommandClient } from '@kalisio/feathers-commands/client'
+
+const commandClient = createCommandClient(api.service('api/command-clients'), {
+  storage: window.sessionStorage,
+  onTargetChanged: (isTarget) => { /* eg update a button */ }
+})
+// Register again whenever the connection is authenticated, eg on reconnection
+api.on('login', () => commandClient.register())
+// Eg when the user clicks a button
+await commandClient.makeTarget()
+```
+
+- A newly registered window becomes the target, a window registering again keeps its state, eg after a reconnection.
+- `makeTarget()` makes a window the target, the windows of the user are notified with a `target` event `{ userId, id }`.
+- When the target disconnects or logs out, the most recently registered or targeted window of the user becomes the target.
+- A command fails immediately with an `Unavailable` error when no window of the user is registered, instead of waiting for the timeout.
+- An ID already registered by another connection, eg a duplicated browser tab having the same session storage, is rejected with a `Conflict` error and the window generates a new one.
+
+::: warning
+When the client services are declared with their custom events, eg `app.use('api/command-clients', socketClient.service('api/command-clients'), { events })`, the standard events must be listed as well, eg `events: ['created', 'updated', 'patched', 'removed', 'target']`. Otherwise the client emits the standard events itself after a call, eg `patched` after `makeTarget()`, and the socket client sends them to the server with the hook context, which cannot be serialized: the call fails with a `Maximum call stack size exceeded` error although the server processed it. The same applies to the `command` event of the commands service.
+:::
+
+The command clients service only gives access to the windows of the calling user and requires a real-time connection. As it keeps the connections in memory, it must not be distributed and the connections of a user must reach the same instance of the application.
