@@ -6,6 +6,9 @@ settings:
 
 catalogs:
   default:
+    '@automerge/automerge':
+      specifier: 3.1.1
+      version: 3.1.1
     '@automerge/automerge-repo':
       specifier: 2.4.0
       version: 2.4.0
@@ -507,8 +510,8 @@ importers:
   packages/feathers-automerge:
     dependencies:
       '@automerge/automerge':
-        specifier: ^3.1.1
-        version: 3.5.0
+        specifier: 'catalog:'
+        version: 3.1.1
       '@automerge/automerge-repo':
         specifier: 'catalog:'
         version: 2.4.0
@@ -550,8 +553,8 @@ importers:
   packages/feathers-automerge-server:
     dependencies:
       '@automerge/automerge':
-        specifier: ^3.1.1
-        version: 3.5.0
+        specifier: 'catalog:'
+        version: 3.1.1
       '@automerge/automerge-repo':
         specifier: 'catalog:'
         version: 2.4.0
@@ -1075,8 +1078,8 @@ packages:
   '@automerge/automerge-repo@2.5.6':
     resolution: {integrity: sha512-ZXM6TOAwm192g3+zIxYvlB+Z3O00NP+psErOwvbSype8fFO+dhc8tB/jPwfZJqmn1ULUz5w7gssKEynwcYFRSA==}
 
-  '@automerge/automerge@3.5.0':
-    resolution: {integrity: sha512-ejbqJWfXWM2QbTcUK/5ugYiQiyOP7LYVAp/RuSvthCc07oek0FClMxEuouuhjrLjVPDSI34RP1ftGc45PF7WRA==}
+  '@automerge/automerge@3.1.1':
+    resolution: {integrity: sha512-x7tZiMBLk4/SKYimVEVl1/wPntT9buGvLOWCey9ZcH8JUsB0dgm49C0S7Ojzgvflcs2hc/YjiXRPcFeFkinIgw==}
 
   '@aws-crypto/crc32@5.2.0':
     resolution: {integrity: sha512-nLbCWqQNgUiwwtFsen1AdzAtvuLRsQS8rYgMuxCrdKf9kOssamGLuPwyTY9wyYblNr9+1XM8v6zoDTPPSIeANg==}
@@ -7811,7 +7814,7 @@ snapshots:
 
   '@automerge/automerge-repo@2.4.0':
     dependencies:
-      '@automerge/automerge': 3.5.0
+      '@automerge/automerge': 3.1.1
       bs58check: 3.0.1
       cbor-x: 1.6.9
       debug: 4.4.3
@@ -7824,7 +7827,7 @@ snapshots:
 
   '@automerge/automerge-repo@2.5.6':
     dependencies:
-      '@automerge/automerge': 3.5.0
+      '@automerge/automerge': 3.1.1
       bs58check: 3.0.1
       cbor-x: 1.6.9
       debug: 4.4.3
@@ -7835,7 +7838,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@automerge/automerge@3.5.0': {}
+  '@automerge/automerge@3.1.1': {}
 
   '@aws-crypto/crc32@5.2.0':
     dependencies:

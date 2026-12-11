@@ -57,7 +57,7 @@
   },
   "homepage": "https://github.com/kalisio/feathers-ekosystem/tree/master/packages/feathers-automerge",
   "dependencies": {
-    "@automerge/automerge": "^3.1.1",
+    "@automerge/automerge": "catalog:",
     "@automerge/automerge-repo": "catalog:",
     "@automerge/automerge-repo-network-websocket": "catalog:",
     "@automerge/automerge-repo-storage-indexeddb": "catalog:",

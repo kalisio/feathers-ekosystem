@@ -1,5 +1,5 @@
 # meta-workspace version: 0.11.0
-# meta-workspace synced at: 2026-12-03T15:33:20.248Z
+# meta-workspace synced at: 2026-12-11T12:56:43.162Z
 
 packages:
   - packages/**
@@ -7,6 +7,7 @@ packages:
   - docs/
 allowBuilds:
   '@mapbox/vtquery': true
+  '@parcel/watcher': true
   canvas: true
   cbor-extract: true
   core-js: true
@@ -22,6 +23,7 @@ allowBuilds:
   ssh2: true
   vue-demi: true
 catalog:
+  '@automerge/automerge': 3.1.1
   '@automerge/automerge-repo': 2.4.0
   '@automerge/automerge-repo-network-websocket': 2.4.0
   '@automerge/automerge-repo-storage-indexeddb': 2.4.0
@@ -118,6 +120,7 @@ catalog:
   '@ucast/mongo2js': 2.0.0
   '@vitejs/plugin-vue': 6.0.10
   '@vitest/coverage-v8': 5.1.0
+  '@vitest/browser-playwright': 5.1.0
   '@vue/eslint-config-prettier': 10.1.0
   '@vue/test-utils': 2.4.6
   '@weacast/core': 2.3.1
@@ -216,6 +219,7 @@ catalog:
   pg: 8.23.0
   pinch-zoom-element: 1.1.1
   pixelmatch: 7.2.0
+  playwright: 1.65.2
   pmtiles: 4.5.0
   pngjs: 7.0.0
   portfinder: 1.0.38
