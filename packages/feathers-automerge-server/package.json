@@ -26,13 +26,13 @@
       "vi"
     ],
     "ignore": [
-      "dist/**"
+      "lib/**"
     ]
   },
   "scripts": {
     "build": "vite build",
     "postbuild": "publint",
-    "lint": "standard --fix --ignore 'lib/**'",
+    "lint": "standard --fix",
     "test": "vitest run --coverage",
     "compile": "rm -rf lib && tsc"
   },
