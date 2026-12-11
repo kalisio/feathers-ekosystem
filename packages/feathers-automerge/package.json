@@ -1,0 +1,89 @@
+{
+  "name": "@kalisio/feathers-automerge",
+  "description": "Feathers service for Automerge",
+  "version": "0.3.8",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "development": "./src/index.js",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "standard": {
+    "globals": [
+      "describe",
+      "it",
+      "test",
+      "expect",
+      "beforeAll",
+      "afterAll",
+      "beforeEach",
+      "afterEach",
+      "vi"
+    ],
+    "ignore": [
+      "dist/**"
+    ]
+  },
+  "scripts": {
+    "build": "vite build",
+    "postbuild": "publint",
+    "lint": "standard --fix --ignore 'lib/**'",
+    "test": "vitest run --coverage",
+    "compile": "rm -rf lib && tsc"
+  },
+  "keywords": [
+    "feathers-automerge"
+  ],
+  "author": {
+    "name": "KALISIO",
+    "email": "contact@kalisio.com",
+    "url": "https://github.com/kalisio"
+  },
+  "contributors": [],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kalisio/feathers-ekosystem.git",
+    "directory": "packages/feathers-automerge"
+  },
+  "bugs": {
+    "url": "https://github.com/kalisio/feathers-ekosystem/issues"
+  },
+  "homepage": "https://github.com/kalisio/feathers-ekosystem/tree/master/packages/feathers-automerge",
+  "dependencies": {
+    "@automerge/automerge": "^3.1.1",
+    "@automerge/automerge-repo": "catalog:",
+    "@automerge/automerge-repo-network-websocket": "catalog:",
+    "@automerge/automerge-repo-storage-indexeddb": "catalog:",
+    "@feathersjs/adapter-commons": "catalog:",
+    "@feathersjs/errors": "catalog:",
+    "sift": "catalog:"
+  },
+  "devDependencies": {
+    "@feathersjs/adapter-tests": "catalog:",
+    "@feathersjs/feathers": "catalog:",
+    "@types/node": "^24.9.0",
+    "feathers-adapter-vitest": "^0.0.15",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {},
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "import": "./dist/index.mjs",
+        "require": "./dist/index.cjs"
+      }
+    }
+  }
+}

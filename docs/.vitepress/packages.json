@@ -8,5 +8,7 @@
   "feathers-mongodb-management",
   "feathers-s3",
   "feathers-tasks",
-  "feathers-webpush"
+  "feathers-webpush",
+  "feathers-automerge",
+  "feathers-automerge-server"
 ]
