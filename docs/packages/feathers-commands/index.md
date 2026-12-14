@@ -96,13 +96,15 @@ registerOpenApiCommandsService(app, definition, {
   forwardToken: true,
   // Added to every request, eg a service token instead of the caller one
   query: {},
-  headers: {}
+  headers: {},
+  // Delay to wait for the response of the API in milliseconds, 30s by default, 0 to wait indefinitely
+  timeout: 30000
 })
 ```
 
 - Each operation becomes a command named after its operation ID, its effects follow the HTTP method: `GET` read, `DELETE` destructive, others write.
 - The input of a command is made of the parameters of the operation, plus a `body` for a JSON request body, internal references being resolved.
-- Query parameters use the form style, eg `bbox=1,2,3,4` for an array with `explode: false`, and HTTP errors are mapped to Feathers errors, eg 404 to `NotFound`, with the message of the response, eg `message` for Feathers services or `detail` for FastAPI services.
+- Query parameters use the form style, eg `bbox=1,2,3,4` for an array with `explode: false`, and HTTP errors are mapped to Feathers errors, eg 404 to `NotFound`, with the message of the response, eg `message` for Feathers services or `detail` for FastAPI services. A request the API does not respond to within the timeout fails with a `Timeout` error.
 - `createOpenApiCommands(definition, options)` and `createOpenApiRegistry(definition, options)` only create the command descriptors or the registry.
 
 ## Client commands
