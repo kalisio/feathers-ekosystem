@@ -7,6 +7,8 @@ import { createCommandsService } from './commands.service.js'
 const debug = makeDebug('feathers-commands:openapi')
 
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete']
+// Delay to wait for the response of an API, in milliseconds
+const DEFAULT_TIMEOUT = 30000
 // Effects of the commands according to the HTTP method of their operation, write by default
 const HTTP_METHOD_EFFECTS = { get: 'read', delete: 'destructive' }
 
@@ -43,7 +45,8 @@ function getErrorMessage (data, text) {
 
 // Send a request to an API with the static query parameters and headers of the options, eg a service token,
 // the access token of the caller being forwarded as bearer token unless disabled, eg when a service token is used.
-// Options are { url, forwardToken, query, headers }, the URL being the base URL of the API.
+// Options are { url, forwardToken, query, headers, timeout }, the URL being the base URL of the API.
+// The request fails with a Timeout error if the API does not respond within the timeout, 30s by default, 0 to wait indefinitely.
 export async function sendOpenApiRequest (options, { method = 'get', path, query = [], body }, accessToken) {
   const url = new URL(_.trimEnd(options.url, '/') + path)
   _.forOwn(options.query, (value, key) => url.searchParams.set(key, value))
@@ -51,8 +54,22 @@ export async function sendOpenApiRequest (options, { method = 'get', path, query
   const forwardToken = _.get(options, 'forwardToken', true)
   const headers = _.assign({ 'Content-Type': 'application/json' }, (forwardToken && accessToken) ? { Authorization: `Bearer ${accessToken}` } : {}, options.headers)
   debug(`${_.toUpper(method)} ${url.origin}${url.pathname}`)
-  const response = await fetch(url, { method: _.toUpper(method), headers, body: _.isUndefined(body) ? undefined : JSON.stringify(body) })
-  const text = await response.text()
+  const timeout = _.get(options, 'timeout', DEFAULT_TIMEOUT)
+  let response, text
+  try {
+    // The signal also applies to the reading of the response body
+    response = await fetch(url, {
+      method: _.toUpper(method),
+      headers,
+      body: _.isUndefined(body) ? undefined : JSON.stringify(body),
+      signal: timeout ? AbortSignal.timeout(timeout) : undefined
+    })
+    text = await response.text()
+  } catch (error) {
+    // Query parameters are not part of the message as they might hold a service token
+    if (_.get(error, 'name') === 'TimeoutError') throw new errors.Timeout(`No response from ${url.origin}${url.pathname} in ${timeout}ms`)
+    throw error
+  }
   let data = text
   try {
     data = JSON.parse(text)

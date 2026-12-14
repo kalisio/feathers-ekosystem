@@ -48,6 +48,8 @@ function createApiStub () {
     request.on('end', () => {
       const url = new URL(request.url, 'http://localhost')
       stub.requests.push({ method: request.method, url, headers: request.headers, body: body ? JSON.parse(body) : undefined })
+      // Never responds
+      if (url.pathname === '/api/slow') return
       if (url.pathname === '/api/collections/missing/items') {
         response.writeHead(404, { 'content-type': 'application/json' })
         return response.end(JSON.stringify({ name: 'NotFound', message: 'Cannot find collection missing' }))
@@ -83,6 +85,8 @@ describe('openapi', () => {
   })
 
   afterAll(async () => {
+    // Requests never responded to keep their connection open
+    stub.server.closeAllConnections()
     await new Promise(resolve => stub.server.close(resolve))
   })
 
@@ -150,5 +154,13 @@ describe('openapi', () => {
     expect(_.last(stub.requests).headers.authorization).toBe('Bearer service-token')
     await sendOpenApiRequest({ url: apiUrl }, { path: 'collections' })
     expect(_.last(stub.requests).headers.authorization).toBeUndefined()
+  })
+
+  it('fails when the API does not respond in time', async () => {
+    const request = sendOpenApiRequest({ url: apiUrl, timeout: 100, query: { jwt: 'service-token' } }, { path: '/slow' })
+    await expect(request).rejects.toMatchObject({ name: 'Timeout', message: `No response from ${new URL(apiUrl).origin}/api/slow in 100ms` })
+    const app = feathers()
+    const service = registerOpenApiCommandsService(app, { paths: { '/slow': { get: { operationId: 'getSlow' } } } }, { path: 'api/commands', url: apiUrl, timeout: 100 })
+    await expect(service.create({ name: 'getSlow' })).rejects.toMatchObject({ name: 'Timeout' })
   })
 })
