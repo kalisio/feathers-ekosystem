@@ -44,6 +44,8 @@ const textFileContent = fs.readFileSync('test/data/text.txt')
 const imageFileContent = fs.readFileSync('test/data/image.png')
 const archiveFileContent = fs.readFileSync('test/data/archive.zip')
 const featuresFileContent = fs.readFileSync('test/data/features.geojson')
+// Listings may lag behind writes/deletes on eventually consistent S3 providers
+const pollOptions = { timeout: 10000, interval: 500 }
 fs.mkdirSync('test/tmp', { recursive: true })
 
 function runTests (message, options) {
@@ -123,8 +125,11 @@ function runTests (message, options) {
     if (checkEvents) expect(eventsReceived).toBe(4)
   })
   it('list uploaded files', async () => {
-    const response = await s3ClientService.find()
-    expect(response.length).toBe(4)
+    const listKeys = async () => {
+      const response = await s3ClientService.find()
+      return response.map(object => object.Key).sort()
+    }
+    await expect.poll(listKeys, pollOptions).toEqual([archiveFileId, featuresFileId, imageFileId, textFileId].sort())
   })
   it('download text file' + message, async () => {
     const response = await s3ClientService.download(textFileId, { expiresIn: 30 })
@@ -160,6 +165,10 @@ function runTests (message, options) {
   })
   it('delete archive file' + message, async () => {
     const response = await s3ClientService.remove(archiveFileId)
+    expect(response.$metadata.httpStatusCode).toBe(204)
+  })
+  it('delete features file' + message, async () => {
+    const response = await s3ClientService.remove(featuresFileId)
     expect(response.$metadata.httpStatusCode).toBe(204)
   })
 }

@@ -35,8 +35,15 @@ const blob = new Blob([fileContent], { type: fileType })
 const chunkSize = 1024 * 1024 * 5
 let uploadId
 const parts = []
+// Listings may lag behind writes/deletes on eventually consistent S3 providers
+const pollOptions = { timeout: 10000, interval: 500 }
 
 fs.mkdirSync('test/tmp', { recursive: true })
+
+async function listKeys (query) {
+  const response = await service.find({ query })
+  return response.map(object => object.Key)
+}
 
 describe('feathers-s3-service', () => {
   beforeAll(async () => {
@@ -123,9 +130,7 @@ describe('feathers-s3-service', () => {
   })
 
   it('list remote objects', async () => {
-    const response = await service.find()
-    expect(response.length).toBe(1)
-    expect(response[0].Key).toBe(fileId)
+    await expect.poll(() => listKeys(), pollOptions).toEqual([fileId])
   })
 
   it('download object with middleware', async () => {
@@ -166,9 +171,7 @@ describe('feathers-s3-service', () => {
   })
 
   it('list remote files', async () => {
-    const response = await service.find()
-    expect(response.length).toBe(1)
-    expect(response[0].Key).toBe(fileId)
+    await expect.poll(() => listKeys(), pollOptions).toEqual([fileId])
   })
 
   it('get signed url to download file', async () => {
@@ -178,7 +181,7 @@ describe('feathers-s3-service', () => {
 
   it('download file', async () => {
     await service.downloadFile({ id: fileId, filePath: tmpFilePath })
-    expect(fs.statSync(filePath).size).toBe(6868192)
+    expect(fs.readFileSync(tmpFilePath).equals(fileContent)).toBe(true)
   })
 
   it('remove remote and local files', async () => {
@@ -193,8 +196,8 @@ describe('feathers-s3-service', () => {
     await service.putObject({ id: 'test-folder/file1.txt', buffer, type: 'text/plain' })
     await service.putObject({ id: 'test-folder/file2.txt', buffer, type: 'text/plain' })
     await service.putObject({ id: 'test-folder/file3.txt', buffer, type: 'text/plain' })
-    const response = await service.find({ query: { Prefix: 'test-folder' } })
-    expect(response.length).toBe(3)
+    await expect.poll(() => listKeys({ Prefix: 'test-folder' }), pollOptions)
+      .toEqual(['test-folder/file1.txt', 'test-folder/file2.txt', 'test-folder/file3.txt'])
   })
 
   it('remove objects recursively', async () => {
@@ -205,8 +208,7 @@ describe('feathers-s3-service', () => {
   })
 
   it('check remote is empty', async () => {
-    const response = await service.find({ query: { Prefix: 'test-folder' } })
-    expect(response.length).toBe(0)
+    await expect.poll(() => listKeys({ Prefix: 'test-folder' }), pollOptions).toEqual([])
   })
 
   afterAll(async () => {
